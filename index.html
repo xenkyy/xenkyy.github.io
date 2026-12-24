@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FREEZEWARE — Gilla Mods, Root Tools & Unbanners</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#131921;color:#edf6fa;font-family:monospace;line-height:1.5;min-height:100vh;background-image:radial-gradient(circle at 50% 0,rgba(124,212,253,.1),transparent 55%),linear-gradient(rgba(124,212,253,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(124,212,253,.04) 1px,transparent 1px);background-size:100% 100%,32px 32px,32px 32px;box-shadow:inset 0 0 90px #070b10}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid rgba(124,212,253,.25);gap:8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:#e0f6ff;letter-spacing:1.5px}
+.brand img{width:34px;height:34px;border:1px solid rgba(124,212,253,.3);object-fit:cover}
+.actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.btn{background:#7cd4fd;color:#0b131b;border:1px solid #e0f6ff;padding:10px 16px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:3px 3px 0 #3b6e8c;white-space:nowrap;font-size:13px}
+.btn2{background:#18202a;color:#edf6fa;border:1px solid rgba(124,212,253,.35);padding:10px 16px;font-family:inherit;cursor:pointer;font-size:13px;white-space:nowrap}
+.btn2:hover{border-color:#7cd4fd;color:#7cd4fd}
+.lang{background:#18202a;color:#7cd4fd;border:1px solid rgba(124,212,253,.4);padding:10px 10px;font-weight:700;font-family:inherit;cursor:pointer;font-size:13px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:32px 0;border-bottom:1px solid rgba(124,212,253,.2)}
+h1{font-size:26px;color:#e0f6ff;margin:10px 0;line-height:1.2}
+h1 b{color:#7cd4fd}
+.muted{color:#8fa6b5;font-size:13.5px;margin-bottom:20px}
+.box{background:#18202a;border:1px solid rgba(124,212,253,.25);padding:12px;box-shadow:6px 6px 0 #0a0f16}
+.box img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:28px 0}
+.card{background:#18202a;border:1px solid rgba(124,212,253,.22);padding:18px}
+.card h3{color:#e0f6ff;margin:6px 0 8px;font-size:15.5px}
+.tag{display:inline-block;font-size:11px;color:#7cd4fd;background:#1e2835;padding:2px 7px;margin:8px 4px 0 0}
+.term{background:#0f141b;border:1px solid rgba(124,212,253,.25);padding:16px;font-size:12.5px;margin-bottom:24px;overflow-x:auto}
+.foot{border-top:1px solid rgba(124,212,253,.2);padding-top:16px;display:flex;justify-content:space-between;font-size:12px;color:#8fa6b5;flex-wrap:wrap;gap:10px}
+.foot span.lnk{color:#7cd4fd;cursor:pointer}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.box{max-width:240px;margin:0 auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><img src="logo.jpg">FREEZEWARE</div>
+    <div class="actions">
+      <button class="lang" id="lg" onclick="toggleLang()">EN</button>
+      <button class="btn" id="t-top" onclick="go()">Мой Discord ↗</button>
+    </div>
+  </div>
+  <div class="hero">
+    <div>
+      <div style="color:#7cd4fd;font-size:11.5px">[ GILLA MODS • ROOT TOOLS • UNBANNERS ]</div>
+      <h1 id="t-h1">Всё для твоего <b>VR-шлема</b> в одном месте</h1>
+      <p class="muted" id="t-desc">Комьюнити FreezeWare: приватные и рабочие Gilla-моды, инструменты для рутинга VR-гарнитур и проверенные анбаннеры без лишней воды.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="t-join" onclick="go()">Мой Discord ↗</button>
+        <button class="btn2" id="t-guns" onclick="goGuns()">Мой guns.lol ↗</button>
+      </div>
+    </div>
+    <div class="box"><img src="logo.jpg"></div>
+  </div>
+  <div class="grid">
+    <div class="card"><div style="color:#7cd4fd;font-size:11px">/01</div><h3 id="t-c1h">Gilla Mods</h3><p class="muted" id="t-c1p" style="margin:0">Актуальные мод-меню, кастомные сборки, патчи под свежие версии игры и рабочие лоадеры.</p><span class="tag">Mod Menus</span><span class="tag">Loaders</span></div>
+    <div class="card"><div style="color:#7cd4fd;font-size:11px">/02</div><h3 id="t-c2h">Root Tools</h3><p class="muted" id="t-c2p" style="margin:0">Софт для получения root-доступа на VR, патч boot-образов, ADB-утилиты и системные твики.</p><span class="tag">Magisk</span><span class="tag">ADB Tools</span></div>
+    <div class="card"><div style="color:#7cd4fd;font-size:11px">/03</div><h3 id="t-c3h">Unbanners</h3><p class="muted" id="t-c3p" style="margin:0">Инструменты для сброса следов, спуфинга идентификаторов и безопасного обхода ограничений.</p><span class="tag">Spoofer</span><span class="tag">Unban</span></div>
+  </div>
+  <div class="term">
+    <div style="color:#8fa6b5;margin-bottom:8px">freezeware@vr-shell:~</div>
+    <div>$ load --modules gilla_mods root_tools unbanners</div>
+    <div>$ status --community <span style="color:#7cd4fd">[ONLINE]</span></div>
+  </div>
+  <div class="foot">
+    <span>FREEZEWARE © 2026</span>
+    <span><span class="lnk" id="t-f1" onclick="go()">Мой Discord</span> • <span class="lnk" id="t-f2" onclick="goGuns()">Мой guns.lol</span></span>
+  </div>
+</div>
+<script>
+const U=["https://discord.gg","vX3tG8qFu"].join("/");
+const G=["https://guns.lol","xenkyy"].join("/");
+let cur="ru";
+const D={
+  ru:{lg:"EN",ds:"Мой Discord ↗",ds2:"Мой Discord",gn:"Мой guns.lol ↗",gn2:"Мой guns.lol",h1:"Всё для твоего <b>VR-шлема</b> в одном месте",desc:"Комьюнити FreezeWare: приватные и рабочие Gilla-моды, инструменты для рутинга VR-гарнитур и проверенные анбаннеры без лишней воды.",c1h:"Gilla Mods",c1p:"Актуальные мод-меню, кастомные сборки, патчи под свежие версии игры и рабочие лоадеры.",c2h:"Root Tools",c2p:"Софт для получения root-доступа на VR, патч boot-образов, ADB-утилиты и системные твики.",c3h:"Unbanners",c3p:"Инструменты для сброса следов, спуфинга идентификаторов и безопасного обхода ограничений."},
+  en:{lg:"RU",ds:"My Discord ↗",ds2:"My Discord",gn:"My guns.lol ↗",gn2:"My guns.lol",h1:"Everything for your <b>VR headset</b> in one place",desc:"FreezeWare community: working Gilla mods, standalone VR rooting tools and verified unbanners — everything you need in one place.",c1h:"Gilla Mods",c1p:"Up-to-date mod menus, custom builds, patches for the latest game versions and working loaders.",c2h:"Root Tools",c2p:"VR rooting utilities, boot image patchers, ADB scripts and low-level system tweaks.",c3h:"Unbanners",c3p:"Tools for trace cleanup, device ID spoofing and safe restriction bypass."}
+};
+function toggleLang(){
+  cur=cur==="ru"?"en":"ru";
+  const t=D[cur];
+  document.documentElement.lang=cur;
+  document.getElementById("lg").textContent=t.lg;
+  document.getElementById("t-top").textContent=t.ds;
+  document.getElementById("t-join").textContent=t.ds;
+  document.getElementById("t-guns").textContent=t.gn;
+  document.getElementById("t-f1").textContent=t.ds2;
+  document.getElementById("t-f2").textContent=t.gn2;
+  document.getElementById("t-h1").innerHTML=t.h1;
+  document.getElementById("t-desc").textContent=t.desc;
+  document.getElementById("t-c1h").textContent=t.c1h;
+  document.getElementById("t-c1p").textContent=t.c1p;
+  document.getElementById("t-c2h").textContent=t.c2h;
+  document.getElementById("t-c2p").textContent=t.c2p;
+  document.getElementById("t-c3h").textContent=t.c3h;
+  document.getElementById("t-c3p").textContent=t.c3p;
+}
+function go(){window.open(U,"_blank")}
+function goGuns(){window.open(G,"_blank")}
+</script>
+</body>
+</html>
